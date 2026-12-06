@@ -133,7 +133,7 @@ jupyter notebook Starbucks_Rewards_Offer_Analysis.ipynb
 **Vu Huong Diu (Jany)**, MSc International Management, Rennes School of Business
 [LinkedIn](https://www.linkedin.com/in/diu-vu-huong-b559ab263)
 
-**Tsai-Hsuan Li (Vera)**, MSc Data and Business Analytics, Rennes School of Business
+**Tsai-Hsuan Li (Vera)**, International Management, Rennes School of Business
 [LinkedIn](https://www.linkedin.com/in/采璇-李-234b60416)
 
 [Vasantharaja Velusamy](https://github.com/vasanth-techspace) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vasantharaja-velusamy/)
