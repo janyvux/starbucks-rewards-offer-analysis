@@ -138,5 +138,5 @@ jupyter notebook Starbucks_Rewards_Offer_Analysis.ipynb
 
 [Vasantharaja Velusamy](https://github.com/vasanth-techspace) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vasantharaja-velusamy/)
 
-[**Hsiao-Han Huang (Roxanne)**, MSc International Management, Rennes School of Business
+**Hsiao-Han Huang (Roxanne)**, MSc International Management, Rennes School of Business
 [LindedIn](https://www.linkedin.com/in/hsiao-han-huang-a75030147/)
