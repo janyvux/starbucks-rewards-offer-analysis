@@ -26,7 +26,6 @@
 
 End-to-end data analytics project on the **Starbucks Rewards mobile app** dataset: data cleaning, merging three tables, funnel analysis, customer segmentation and a machine-learning model that predicts who will respond to an offer.
 
-**Tools:** Python · pandas · NumPy · Matplotlib · scikit-learn · Jupyter / Google Colab
 
 ---
 
