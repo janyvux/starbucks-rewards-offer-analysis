@@ -1,6 +1,27 @@
 <p align="center">
   <img src="./banner.png" alt="Starbucks Rewards Offer Analysis" width="100%">
 </p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas">
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy">
+  <img src="https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn">
+  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge" alt="Matplotlib">
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter">
+  <img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Google Colab">
+  <img src="https://img.shields.io/badge/Machine_Learning-00754A?style=for-the-badge" alt="Machine Learning">
+  <img src="https://img.shields.io/badge/Data_Analytics-0078D4?style=for-the-badge" alt="Data Analytics">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/stars/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Stars">
+  <img src="https://img.shields.io/github/forks/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Forks">
+  <img src="https://img.shields.io/github/contributors/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Contributors">
+  <img src="https://img.shields.io/github/last-commit/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Last Commit">
+  <img src="https://img.shields.io/github/repo-size/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Repository Size">
+</p>
+
 # Which Starbucks offers actually change customer behaviour?
 
 End-to-end data analytics project on the **Starbucks Rewards mobile app** dataset: data cleaning, merging three tables, funnel analysis, customer segmentation and a machine-learning model that predicts who will respond to an offer.
