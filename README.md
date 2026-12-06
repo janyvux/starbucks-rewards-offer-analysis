@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="./banner.png" alt="Starbucks Rewards Offer Analysis" width="100%">
+</p>
 # Which Starbucks offers actually change customer behaviour?
 
 End-to-end data analytics project on the **Starbucks Rewards mobile app** dataset: data cleaning, merging three tables, funnel analysis, customer segmentation and a machine-learning model that predicts who will respond to an offer.
