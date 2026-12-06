@@ -112,3 +112,5 @@ jupyter notebook Starbucks_Rewards_Offer_Analysis.ipynb
 
 **Tsai-Hsuan Li (Vera)**, MSc Data and Business Analytics, Rennes School of Business
 [LinkedIn](https://www.linkedin.com/in/采璇-李-234b60416)
+
+- [Vasantharaja Velusamy](https://github.com/vasanth-techspace) | [LinkedIn](www.linkedin.com/in/vasantharaja-velusamy/)
