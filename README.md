@@ -129,4 +129,4 @@ pip install -r requirements.txt
 Group project, MSc International Management, Rennes School of Business.
 
 - **Vu Huong Diu** · [LinkedIn](https://www.linkedin.com/in/diu-vu-huong-b559ab263)
-- *(add the other team members here)*
+- **Daniela Garcia Oliden** [LinkedIn](https://www.linkedin.com/in/dgarciaoliden/)*
