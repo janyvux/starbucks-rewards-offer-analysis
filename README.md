@@ -1,4 +1,4 @@
-![Starbucks Rewards Offer Analysis](images/banner.png)
+![Starbucks Rewards Offer Analysis](banner.png)
 # Starbucks Rewards Offer Analysis
 
 **Group project** · End-to-end data analytics project on the **Starbucks Rewards mobile app** dataset: data cleaning, merging three tables, offer funnel analysis, customer segments and machine-learning models that predict who will respond to an offer.
