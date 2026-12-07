@@ -1,3 +1,4 @@
+![Starbucks Rewards Offer Analysis](images/banner.png)
 # Starbucks Rewards Offer Analysis
 
 **Group project** · End-to-end data analytics project on the **Starbucks Rewards mobile app** dataset: data cleaning, merging three tables, offer funnel analysis, customer segments and machine-learning models that predict who will respond to an offer.
@@ -127,5 +128,5 @@ pip install -r requirements.txt
 
 Group project, MSc International Management, Rennes School of Business.
 
-- **Vu Huong Diu (Jany)** · [LinkedIn](https://www.linkedin.com/in/diu-vu-huong-b559ab263)
+- **Vu Huong Diu** · [LinkedIn](https://www.linkedin.com/in/diu-vu-huong-b559ab263)
 - *(add the other team members here)*
