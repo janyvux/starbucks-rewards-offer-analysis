@@ -1,146 +1,131 @@
-<p align="center">
-  <img src="./banner.png" alt="Starbucks Rewards Offer Analysis" width="100%">
-</p>
+# Starbucks Rewards Offer Analysis
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas">
-  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy">
-  <img src="https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn">
-  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge" alt="Matplotlib">
-  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter">
-  <img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Google Colab">
-  <img src="https://img.shields.io/badge/Machine_Learning-00754A?style=for-the-badge" alt="Machine Learning">
-  <img src="https://img.shields.io/badge/Data_Analytics-0078D4?style=for-the-badge" alt="Data Analytics">
-</p>
+**Group project** · End-to-end data analytics project on the **Starbucks Rewards mobile app** dataset: data cleaning, merging three tables, offer funnel analysis, customer segments and machine-learning models that predict who will respond to an offer.
 
-<p align="center">
-  <img src="https://img.shields.io/github/stars/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Stars">
-  <img src="https://img.shields.io/github/forks/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Forks">
-  <img src="https://img.shields.io/github/contributors/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Contributors">
-  <img src="https://img.shields.io/github/last-commit/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Last Commit">
-  <img src="https://img.shields.io/github/repo-size/janyvux/starbucks-rewards-offer-analysis?style=flat-square" alt="Repository Size">
-</p>
-
-# Which Starbucks offers actually change customer behaviour?
-
-End-to-end data analytics project on the **Starbucks Rewards mobile app** dataset: data cleaning, merging three tables, funnel analysis, customer segmentation and a machine-learning model that predicts who will respond to an offer.
-
+**Tools:** Python · pandas · NumPy · Matplotlib · Seaborn · scikit-learn · Google Colab
 
 ---
 
-## The business problem
+## Objective
 
-Starbucks sends its Rewards members three kinds of offers through the app: **BOGO** (buy one, get one), **discounts** and **informational** messages. Offers cost money, and not every customer reacts the same way. This project answers four questions:
+We analyse how customers react to three kinds of promotional offers sent through the app: **BOGO** (buy one, get one), **Discount** and **Informational**. We answer four questions:
 
-1. Which offers are seen and used most, and through which channels?
-2. Which customers respond, and which do not?
-3. Are rewards paid to customers the offer never reached?
-4. Can we predict, before sending, whether a customer will respond?
+1. Which offers and communication channels perform best?
+2. Which customer segments respond most to offers?
+3. How many rewards are paid to customers who never saw the offer?
+4. Can a machine-learning model predict, before sending, whether a customer will respond?
 
-## The data
+## Datasets
 
-| File | One row = | Size |
+| File | Content | Size |
 |---|---|---|
-| `portfolio.csv` | one of the 10 offers (reward, spend required, duration, channels, type) | 10 rows |
-| `profile.csv` | one Rewards member (age, gender, income, date joined) | 17,000 rows |
-| `transcript.csv` | one app event: offer received / viewed / completed, or a transaction | 59,980 rows |
+| `portfolio.csv` | the 10 offers: reward, difficulty (spend required), duration, channels, offer type | 10 rows |
+| `profile.csv` | demographics of the members: age, gender, income, join date | 17,000 rows |
+| `transcript.csv` | app activity log: offers received, viewed, completed, and transactions | 59,980 rows |
 
-**Data quality issues found and fixed**
+## Data cleaning
 
-- `age = 118` for 2,175 members: a placeholder for "profile not filled in" (the same members have no gender and no income). Replaced with missing values plus a `profile_missing` flag.
-- **19,997 exact duplicate events** (one third of the transcript), which would have doubled every count.
-- The offer id stored under two different keys (`offer id` and `offer_id`), merged into one column.
-- Channels spread over four columns, converted to one 0/1 column per channel.
+- **Portfolio:** the channels were split across four columns (`channels/0` to `channels/3`). We converted them into four 0/1 columns (`email`, `mobile`, `social`, `web`) and created a readable `offer_name`.
+- **Profile:** 2,175 customers (12.8%) had `age = 118`, and all of them also had missing gender and income. 118 is a placeholder for an incomplete profile, so we replaced it with NaN, filled missing gender with `"Unknown"` and added a `profile_missing` flag. We also converted the join date and computed membership tenure (`tenure_days`).
+- **Transcript:** we removed **19,997 exact duplicate rows** (39,983 unique events left) and merged `value/offer id` and `value/offer_id` into one `offer_id` column.
+- **Merge:** one row per customer who received an offer (12,650 customers). The other 4,350 members received no offer and serve as a comparison group.
+  - `success = 1` when the customer **viewed the offer before completing it**.
+  - `unaware_completion = 1` when the customer completed the offer **without viewing it first**.
 
 ## Key findings
 
-### 1. About 1 in 4 customers sees an offer and then uses it
-![Funnel](images/02_funnel.png)
+### 1. Offer funnel
+![Funnel](images/03_funnel_by_offer_type.png)
 
-### 2. The best offer converts 5× more than the worst, and social media makes the difference
-![Offers](images/03_offers.png)
+80.2% of BOGO and 66.6% of Discount offers were viewed, but their success rates are close: **27.4% (BOGO)** and **25.4% (Discount)**.
 
-- The three weakest offers are the three **not sent on social media**.
-- Same offer (BOGO 5/5), with and without social: **96% vs 47%** viewed, **39% vs 18%** used.
-- Offers on social are viewed by **91%** of recipients, against **44%** otherwise.
+### 2. The specific offer matters more than its type
+![Success by offer](images/04_success_by_offer.png)
 
-### 3. 23% of redeemed offers were never seen
-784 of 3,453 completed offers were completed by customers who **had not viewed the offer**: **$3,951** in rewards paid for purchases the offer did not trigger.
+The best offers are **BOGO 5/5 (5d)** (39.2%) and **Discount 3/7 (7d)** (39.1%). The worst is **Discount 5/20 (10d)** at only **7.2%**: the $20 spend requirement is too high, and it is sent neither on social media nor on mobile.
 
-### 4. Who responds
-![Income](images/05_income.png)
+### 3. Social media is the strongest channel
+![Social media](images/05_social_media.png)
 
-- Response grows with **income** (20–22% under $50k → 35–40% at $75–100k).
-- Members with **no profile** almost never respond (3–5%).
-- **Loyal members** (joined 2015–2016) respond 36–41%; **new 2018 members** only 13%.
+| | View rate | Success rate |
+|---|---|---|
+| Sent on social media | **91.0%** | **27.9%** |
+| Not sent on social media | 44.0% | 10.9% |
 
-### 5. Offers are linked to more spending
-![Spend](images/06_spend.png)
+### 4. Rewards paid on offers nobody saw
+Of 3,453 completed offers, **784 (22.7%)** were completed by customers who never viewed the offer first: **$3,951** in rewards paid for purchases that would probably have happened anyway.
 
-Compared with 3,800 members who received **no offer** (similar income), members who received an offer spent 1.8 to 2.6 times as much in the first four days. Even a free informational message is linked to +80%.
+### 5. Who responds most?
 
-### 6. Predicting who will respond
-| Model | Accuracy | Recall | ROC AUC (test) | ROC AUC (5-fold CV) |
-|---|---|---|---|---|
-| Baseline (always "no") | 0.736 | 0.000 | 0.500 | 0.500 |
-| Logistic regression | 0.669 | 0.769 | 0.772 | 0.752 |
-| Decision tree | 0.669 | 0.789 | 0.779 | 0.761 |
-| **Random forest** | **0.726** | **0.758** | **0.808** | **0.790** |
+- **Income:** success rises from 21.0% ($30–50k) to **37.5%** ($75–100k).
+- **Missing profile:** customers who never completed their profile almost never respond (**3.9%**).
+- **Gender:** women respond more than men (35.1% vs 25.5%), partly because of their higher average income ($71k vs $61k).
 
-![Model](images/07_model_eval.png)
+### 6. Offers are linked to higher spending
+![Spending](images/06_spend_by_offer_group.png)
 
-The random forest finds 76% of real responders, and about half of the customers it flags do respond (twice the 26% base rate). Top drivers: membership tenure, social channel, missing profile, income and spend required.
+| Group (complete profiles) | Average spend | Made a purchase |
+|---|---|---|
+| No offer | $6.00 | 35.4% |
+| Informational | $10.76 | 51.3% |
+| Discount | $15.21 | 55.5% |
+| BOGO | $15.67 | 59.1% |
+
+### 7. Predicting who will respond
+We kept only BOGO and Discount offers and used features known **before** sending: reward, difficulty, duration, channels, age, income, tenure, profile missing, offer type and gender. Data split: 70% train / 30% test, stratified.
+
+| Model | Accuracy | Precision | Recall | F1-score |
+| :--- | :---: | :---: | :---: | :---: |
+| Logistic Regression | 0.734 | 0.463 | 0.055 | 0.098 |
+| Decision Tree | **0.779** | 0.628 | **0.398** | **0.487** |
+| Random Forest | **0.779** | **0.648** | 0.361 | 0.464 |
+
+![Confusion matrices](images/08_confusion_matrices.png)
+
+Decision Tree and Random Forest clearly beat Logistic Regression, which struggles with the imbalanced target (only 26.4% successes). Random Forest has the highest precision; Decision Tree has the best recall and F1-score.
+
+![Feature importance](images/07_feature_importance.png)
+
+**Top drivers (Random Forest):** `tenure_days` (0.355), `income` (0.130), `social` (0.100), `age` (0.085), `profile_missing` (0.070).
 
 ## Recommendations
 
-1. **Always add social media** to offers: it doubles views and multiplies success by 2.5.
-2. **Redesign "spend $20, get $5"**: 7% success. Lower the threshold and add mobile and social.
-3. **Favour easy offers** (spend $5–7): up to 39% success.
-4. **Stop paying unseen rewards**: count an offer only once it has been opened in the app.
-5. **Target by segment**: BOGO for incomes above $75k, simple offers for new members, profile completion first for members without one.
-6. **Use the model** to pick the best offer for each customer before a campaign.
+1. **Always include social media** on promotional offers, to maximise views and reduce unaware completions.
+2. **Redesign or drop Discount 5/20 (10d)** (7.2% success) and focus on low-difficulty offers such as BOGO 5/5 and Discount 3/7.
+3. **Target offers with the model** instead of sending them to everyone, and avoid high-cost rewards for incomplete profiles (3.9% response).
 
 ## Limitations
 
-- The data covers only ~90 hours after sending, while offers last 3–10 days.
-- The dataset is a **simulation** released by Starbucks for learning purposes: patterns are realistic, numbers are not Starbucks' real results.
-- Each customer received only one offer, and the spending comparison is observational (an A/B test would confirm it).
+- The transcript covers only the first 90 hours (~3.75 days), while some offers last up to 10 days.
+- Each customer received only one offer, so we cannot compare several offers for the same person or measure long-term behaviour.
+- The dataset is a simulation released by Starbucks for learning purposes.
 
 ## How to run
 
+1. Open `Starbucks_Rewards_Offer_Analysis.ipynb` in **Google Colab**.
+2. Run the cells in order. When the upload button appears, upload the three files from the `data/` folder.
+
+To run locally instead (Jupyter), skip the `google.colab` upload cell and place the CSV files next to the notebook:
+
 ```bash
-git clone https://github.com/<your-username>/starbucks-rewards-offer-analysis.git
+git clone https://github.com/janyvux/starbucks-rewards-offer-analysis.git
 cd starbucks-rewards-offer-analysis
 pip install -r requirements.txt
-jupyter notebook Starbucks_Rewards_Offer_Analysis.ipynb
 ```
-
-**Google Colab:** open the notebook in Colab, upload the three files from `data/`, and set `DATA = ""` in section 2.
 
 ## Repository structure
 
 ```
-├── Starbucks_Rewards_Offer_Analysis.ipynb   # full analysis, executed, with comments
+├── Starbucks_Rewards_Offer_Analysis.ipynb   # full analysis with outputs
 ├── data/                                    # portfolio.csv, profile.csv, transcript.csv
 ├── images/                                  # charts used in this README
 ├── requirements.txt
 └── README.md
 ```
 
-## Author
+## Team
 
-**Vu Huong Diu (Jany)**, MSc International Management-Data Analytics specialization, Rennes School of Business
-[LinkedIn](https://www.linkedin.com/in/diu-vu-huong-b559ab263)
+Group project, MSc International Management, Rennes School of Business.
 
-**Tsai-Hsuan Li (Vera)**, MSc International Management-Data Analytics specialization, Rennes School of Business
-[LinkedIn](https://www.linkedin.com/in/采璇-李-234b60416)
-
-**Vasantharaja Velusamy (Vasanth)**, MSc International Management-Data Analytics specialization, Rennes School of Business
-[LinkedIn](https://www.linkedin.com/in/vasantharaja-velusamy/)
-
-**Hsiao-Han Huang (Roxanne)**, MSc International Management-Data Analytics specialization, Rennes School of Business
-[LindedIn](https://www.linkedin.com/in/hsiao-han-huang-a75030147/)
-
-**Daniela García Oliden**, MSc International Management-Data Analytics specialization, Rennes School of Business
-[www.linkedin.com/in/dgarciaoliden]
+- **Vu Huong Diu (Jany)** · [LinkedIn](https://www.linkedin.com/in/diu-vu-huong-b559ab263)
+- *(add the other team members here)*
