@@ -128,5 +128,8 @@ pip install -r requirements.txt
 
 Group project, MSc International Management, Rennes School of Business.
 
-- **Vu Huong Diu** · [LinkedIn](https://www.linkedin.com/in/diu-vu-huong-b559ab263)
-- **Daniela Garcia Oliden** [LinkedIn](https://www.linkedin.com/in/dgarciaoliden/)*
+- **Huong Diu Vu** · [LinkedIn](https://www.linkedin.com/in/diu-vu-huong-b559ab263)
+- **Daniela Garcia Oliden** [LinkedIn](https://www.linkedin.com/in/dgarciaoliden/)
+- **Vasantharaja Velusamy** · [LinkedIn](https://www.linkedin.com/in/vasantharaja-velusamy/)
+- **Tsai-Hsuan Li** · [LinkedIn](https://www.linkedin.com/in/%E9%87%87%E7%92%87-%E6%9D%8E-234b60416/)
+- **Hsiao-Han Huang** · [LinkedIn](https://www.linkedin.com/in/hsiao-han-huang-a75030147/)
